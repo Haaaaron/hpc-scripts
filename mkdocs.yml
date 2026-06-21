@@ -63,7 +63,7 @@ nav:
   - Home: index.md
   - Machines: machines.md
   - Scripts:
-    - Common Helpers: scripts/common.md
+    - Common Scripts: scripts/common.md
     - Roihu Database: scripts/roihu.md
     - LUMI Database: scripts/lumi.md
   - Optimization:
