@@ -60,6 +60,7 @@ nav:
   - Machines: machines.md
   - Roihu (GH200):
     - Overview: roihu/index.md
+    - Affinity & Binding: roihu/affinity.md
     - HILA: roihu/hila.md
     - CCRCB: roihu/ccrcb.md
     - NVSHMEM: roihu/nvshmem.md
@@ -71,10 +72,12 @@ nav:
     - Common: thea/common.md
   - Mahti (A100):
     - Overview: mahti/index.md
+    - Affinity & Binding: mahti/affinity.md
     - HILA: mahti/hila.md
     - Common: mahti/common.md
   - LUMI (MI250X):
     - Overview: lumi/index.md
+    - Affinity & Binding: lumi/affinity.md
     - HILA: lumi/hila.md
     - Common: lumi/common.md
   - Common Helpers: common.md
