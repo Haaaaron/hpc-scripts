@@ -1,0 +1,14 @@
+# Slurm output files (usually kept in-place on the cluster, not in the repo)
+*.out
+*.err
+slurm_output/
+slurm_errors/
+
+# nsys reports (large binary, keep locally on cluster)
+*.nsys-rep
+*.qdstrm
+
+# Editor / OS
+.DS_Store
+*.swp
+*~
