@@ -28,19 +28,26 @@ run from the HILA application dir they target (`./build_<variant>/...`,
 | `debug-ccl-bt.sh` | hila_healthcheck | gdb-backtrace harness — launch as child, sleep, `gdb -p` all-thread stacks per rank. Localizes a hang to the exact MPI/NCCL/CUDA call. |
 | `debug-sanitizer.sh` | hila_healthcheck | `compute-sanitizer --tool memcheck` (with `UCX_TLS=^cuda_*` to silence CUDA-aware-MPI init noise). Caveat: ~50× slow, may not reach late tests in 15 min. |
 | `debug-blockgauge.sh` | hila_healthcheck | step-localization for `block_gauge_to_current_lattice`: per-rank markers + `gpuDeviceSynchronize()` after each sub-step. Proved the blocked-lattice bug was a sync race, not indexing. |
+| `build-all-backends.sh` | suN_gauge | builds all 6 variants into `build/suN_gauge_<name>` on a login node — drives the plain `make ARCH=roihu-gpu` with per-backend `APP_OPTS`; `roihu-gpu.mk` auto-selects the toolchain (`-lnccl` for ccl; nvhpc nvcc + HPCX MPI + NVSHMEM for shmem). |
+| `run-backend-comparison.sh` | suN_gauge | runs all 6 `build/suN_gauge_<name>` on an identical cold-start workload, extracts HILA timers → `timings.csv` + comparison table (+ bar chart if matplotlib present). |
+| `plot-comparison.py` | suN_gauge | grouped bar chart (wall / updates-per-traj / staplesum-per-call) from a `run-backend-comparison.sh` `timings.csv`. |
+
+> The last three use the flat `build/suN_gauge_<name>` layout and the committed
+> `roihu-gpu.mk` auto-toolchain (`make ARCH=roihu-gpu`), an alternative to the
+> per-variant `Makefile.test` + `build_<variant>/` flow the test scripts above use.
 
 ## Bugs these found/fixed (HILA branch `lumi-po`, 2026-06-21)
 
 1. GPU_SHMEM bootstrap: `attr.mpi_comm` needs `&`, set CUDA device before
-   `nvshmemx_init_attr` (`hila_gpu.cpp`, `dceb2bfe`).
+   `nvshmemx_init_attr` (`hila_gpu.cpp`, `b077dfe3`).
 2. GPU_CCL blocked-lattice `cudaMemcpyToSymbol`: re-assert device in
-   `set_device_globals` (`hila_gpu.cpp`, `da6cfac6`).
-3. CCL/SHMEM overlap lost `mark_gather_started` (`field_comm.h`, `39feaff2`).
+   `set_device_globals` (`hila_gpu.cpp`, `5b51c95d`).
+3. CCL/SHMEM overlap lost `mark_gather_started` (`field_comm.h`, `0e0c8f87`).
 4. shmem collective-alloc deadlock: `start_gather` guard missed `GPU_SHMEM`;
    `gpuDeviceSynchronize` before the collective `nvshmem_malloc`
-   (`field_comm.h` + `memory_pool.cpp`, `a50fe6ef`).
+   (`field_comm.h` + `memory_pool.cpp`, `83324ea0`).
 5. blocked-lattice GaugeField-blocking race: device syncs around the async
-   cross-lattice buffer hand-off (`gaugefield.h`, `ee1f0eaa`).
+   cross-lattice buffer hand-off (`gaugefield.h`, `bb90ea4c`).
 
 ## Verified (2026-06-21, Roihu 4× and 8× GH200)
 
