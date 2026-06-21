@@ -15,6 +15,7 @@ Machine-agnostic scripts with no `#SBATCH` headers. Can be used on any cluster.
     Runs `nsys profile` on selected MPI ranks only (default: rank 0). All other ranks execute the application directly. Use as an `srun` wrapper.
 
     **Environment variables:**
+
     | Variable | Default | Description |
     |---|---|---|
     | `NSYS_OUT_DIR` | `.` | Output directory for `.nsys-rep` files and per-rank stdout |
