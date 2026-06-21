@@ -10,6 +10,7 @@ All scripts available for the Roihu cluster, categorised by project.
 | **HILA** | `debug-ccl.sh` | Minimal single-run job with `NCCL_DEBUG=INFO` | [View](#debug-cclsh) |
 | **HILA** | `debug-shmem.sh` | NVSHMEM full trace run with core dumps | [View](#debug-shmemsh) |
 | **HILA** | `nsys-repro.sh` | nsys isolation reproducer (profiling bug) | [View](#nsys-reprosh) |
+| **HILA** | `manage-sim.sh` | Simulation directory orchestrator for sweeps | [View](#manage-simsh) |
 
 !!! bug "nsys is broken on Roihu (as of 2026-06)"
     See `nsys-repro.sh` below. Root cause still unknown — tracked in `notes.md`.
@@ -67,4 +68,15 @@ All scripts available for the Roihu cluster, categorised by project.
     Three-step isolation test to determine exactly where nsys breaks on Roihu, independent of the MPI harness.
     ```bash title="scripts/roihu/hila/nsys-repro.sh" linenums="1"
     --8<-- "scripts/roihu/hila/nsys-repro.sh"
+    ```
+
+#### `manage-sim.sh` { #manage-simsh }
+??? note "View `manage-sim.sh`"
+    Simulation directory orchestrator for suN_gauge_twist sweeps. Patches Slurm headers, `rsync`s templates, and calls `generate_muca_params.sh`.
+    ```bash title="Usage"
+    # Submit a sweep of beta values
+    ./manage_sim.sh 8 "20,20,40,6" /scratch/my_run_dir batch-files/batch-lumi.sh "1.85 5000 0.5 0.001"
+    ```
+    ```bash title="scripts/hila/manage-sim.sh" linenums="1"
+    --8<-- "scripts/hila/manage-sim.sh"
     ```
