@@ -12,3 +12,9 @@ slurm_errors/
 .DS_Store
 *.swp
 *~
+
+# MkDocs build output
+site/
+
+# Local Python venv (for running mkdocs locally)
+.venv/

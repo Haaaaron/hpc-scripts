@@ -1,0 +1,80 @@
+site_name: HPC Scripts
+site_description: Centralized catalog of HPC test, profiling, and benchmarking scripts
+site_url: https://your-username.github.io/hpc-scripts/  # update when repo is pushed
+
+theme:
+  name: material
+  palette:
+    - scheme: slate
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - scheme: default
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  font:
+    text: Inter
+    code: JetBrains Mono
+  features:
+    - content.code.copy         # copy button on every code block
+    - content.code.annotate
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.highlight
+    - search.share
+    - toc.follow
+
+plugins:
+  - search
+  - include-markdown             # lets docs embed script files directly
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.snippets:
+      base_path: .               # --8<-- paths are relative to repo root
+      check_paths: true
+  - pymdownx.tabbed:
+      alternate_style: true
+  - admonition
+  - pymdownx.details
+  - tables
+  - toc:
+      permalink: true
+  - attr_list
+
+nav:
+  - Home: index.md
+  - Machines: machines.md
+  - Roihu (GH200):
+    - Overview: roihu/index.md
+    - HILA: roihu/hila.md
+    - CCRCB: roihu/ccrcb.md
+    - NVSHMEM: roihu/nvshmem.md
+    - Common: roihu/common.md
+  - Thea:
+    - Overview: thea/index.md
+    - CCRCB: thea/ccrcb.md
+    - NVSHMEM: thea/nvshmem.md
+    - Common: thea/common.md
+  - Mahti (A100):
+    - Overview: mahti/index.md
+    - HILA: mahti/hila.md
+    - Common: mahti/common.md
+  - LUMI (MI250X):
+    - Overview: lumi/index.md
+    - HILA: lumi/hila.md
+    - Common: lumi/common.md
+  - Common Helpers: common.md
