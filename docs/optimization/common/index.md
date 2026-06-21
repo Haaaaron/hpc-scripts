@@ -61,6 +61,23 @@ flowchart TD
 
 ```
 
+### Stack Components Explained
+
+Understanding the roles of these layers helps clarify why certain environment variables are necessary:
+
+#### Communication Libraries
+- **MPI**: The standard message-passing interface used for CPU and GPU communication. (e.g., Cray MPICH on Slingshot, OpenMPI on InfiniBand).
+- **NCCL**: NVIDIA's Collective Communication Library, highly optimized for GPU-to-GPU collectives (AllReduce, AllGather) over NVLink and RDMA.
+- **NVSHMEM**: A Partitioned Global Address Space (PGAS) library for fine-grained, one-sided GPU communication.
+
+#### Transport Middleware
+- **UCX (Unified Communication X)**: A high-performance networking middleware framework. It is the dominant transport layer for InfiniBand clusters and serves as the backend for many MPI distributions and NCCL (via InfiniBand).
+- **OFI / libfabric (Open Fabric Interfaces)**: A middleware layer similar to UCX, but fundamentally required for HPE Cray Slingshot networks. It translates high-level library calls (like MPI or `aws-ofi-nccl`) into the specific low-level hardware operations required by Slingshot.
+
+#### Low-Level Drivers & Protocols
+- **IB Verbs (InfiniBand Verbs)**: The low-level API and driver set used to interact directly with InfiniBand Network Interface Cards (NICs). It provides the core RDMA (Remote Direct Memory Access) capabilities that allow GPUs to bypass the CPU.
+- **CXI Provider (Cassini)**: The specific low-level hardware interface/driver for the HPE Slingshot 11 network interface cards (Cassini ASIC). `libfabric` uses the CXI provider to talk to the Slingshot hardware.
+
 ## Structure
 
 - **Networks**: Hardware-specific network tuning and features (e.g., Slingshot 11, InfiniBand).
