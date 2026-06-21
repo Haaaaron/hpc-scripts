@@ -55,7 +55,13 @@ run_binary() {
     case "$label" in
         *shmem*)
             wrap_ld_library_path="$HPCX_OMPI_DIR/lib:$LD_LIBRARY_PATH"
-            wrap_extra_env="export OPAL_PREFIX=\"$HPCX_OMPI_DIR\""
+            # NVSHMEM_SYMMETRIC_SIZE: see suN_gauge/batch_roihu_test.sh for the
+            # full rationale. Default heap size is fine for a one-shot self-test
+            # but not sustained reuse; 16G starved UCX's rendezvous pool of GPU
+            # memory on suN_gauge's production lattice, so 2G is the safe value
+            # (plenty for hila_healthcheck's much smaller test lattices).
+            wrap_extra_env="export OPAL_PREFIX=\"$HPCX_OMPI_DIR\"
+export NVSHMEM_SYMMETRIC_SIZE=2G"
             ;;
     esac
     cat > "$wrap" <<EOF

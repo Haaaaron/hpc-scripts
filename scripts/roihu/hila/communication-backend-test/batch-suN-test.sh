@@ -118,7 +118,27 @@ make_wrap() {
     case "$label" in
         *shmem*)
             wrap_ld_library_path="$HPCX_OMPI_DIR/lib:$LD_LIBRARY_PATH"
-            wrap_extra_env="export OPAL_PREFIX=\"$HPCX_OMPI_DIR\""
+            # NVSHMEM_SYMMETRIC_SIZE: HILA never sets this (default heap size
+            # is apparently fine for a one-shot comm self-test / hila_healthcheck's
+            # diverse-but-shallow test suite, both of which pass), but the
+            # default is too small under suN_gauge's sustained, repeated
+            # Staplesum gathers across hundreds of trajectories -- without
+            # this, shmem/shmem_overlap hang completely right after the RNG
+            # seed line (no crash, no message, just stuck).
+            # 16G (matching CCRCB's working reference) is too MUCH, though,
+            # specifically for plain (non-overlap) shmem on this app's actual
+            # production lattice size: confirmed via debug_shmem.sh
+            # (NVSHMEM_DEBUG_SUBSYS=ALL) that with 16G reserved up front for
+            # NVSHMEM's symmetric heap plus suN_gauge's own large field-data
+            # GPU memory pool, there's not enough GPU memory left for UCX's
+            # rendezvous-protocol pool (used by ordinary MPI calls like
+            # Allreduce, since this binary links HPCX's bundled MPI) --
+            # cuMemAlloc fails with out-of-memory and UCX just retries
+            # forever, which looks identical to a hang from the outside.
+            # 2G is enough to fix the original sustained-reuse problem while
+            # leaving headroom for everything else.
+            wrap_extra_env="export OPAL_PREFIX=\"$HPCX_OMPI_DIR\"
+export NVSHMEM_SYMMETRIC_SIZE=2G"
             ;;
     esac
     if [ "$NSYS" = "1" ]; then
