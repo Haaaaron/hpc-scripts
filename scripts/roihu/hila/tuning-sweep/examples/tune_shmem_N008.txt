@@ -1,0 +1,49 @@
+# Roihu gputest, 8x GH200, job 106238, 2026-06-21
+# NVSHMEM (shmem binary) OFAT sweep, 20 trajectories, 128x128x128x64, beta=8
+# Conclusion: completely flat — all 9 experiments within ±0.25% of baseline. No tuning needed.
+TUNE_META: backend=shmem ngpu=8 lattice=128x128x128x64 traj=20 exp_count=9
+TUNE_RESULT: backend=shmem ngpu=8 lattice=128x128x128x64 exp=baseline label=shmem per_traj_s=0.7588 rc=0
+TUNE_TIMER:  backend=shmem ngpu=8 exp=baseline timer=Updates      total_s=12.6175
+TUNE_TIMER:  backend=shmem ngpu=8 exp=baseline timer=Staplesum    total_s=1.30907
+TUNE_TIMER:  backend=shmem ngpu=8 exp=baseline timer=MPI_wait_rcv total_s=n/a
+TUNE_TIMER:  backend=shmem ngpu=8 exp=baseline timer=MPI_post_rcv total_s=n/a
+TUNE_RESULT: backend=shmem ngpu=8 lattice=128x128x128x64 exp=IBRC label=shmem per_traj_s=0.7588 rc=0
+TUNE_TIMER:  backend=shmem ngpu=8 exp=IBRC timer=Updates      total_s=12.6088
+TUNE_TIMER:  backend=shmem ngpu=8 exp=IBRC timer=Staplesum    total_s=1.30083
+TUNE_TIMER:  backend=shmem ngpu=8 exp=IBRC timer=MPI_wait_rcv total_s=n/a
+TUNE_TIMER:  backend=shmem ngpu=8 exp=IBRC timer=MPI_post_rcv total_s=n/a
+TUNE_RESULT: backend=shmem ngpu=8 lattice=128x128x128x64 exp=NO_VMM label=shmem per_traj_s=0.7570 rc=0
+TUNE_TIMER:  backend=shmem ngpu=8 exp=NO_VMM timer=Updates      total_s=12.5727
+TUNE_TIMER:  backend=shmem ngpu=8 exp=NO_VMM timer=Staplesum    total_s=1.27905
+TUNE_TIMER:  backend=shmem ngpu=8 exp=NO_VMM timer=MPI_wait_rcv total_s=n/a
+TUNE_TIMER:  backend=shmem ngpu=8 exp=NO_VMM timer=MPI_post_rcv total_s=n/a
+TUNE_RESULT: backend=shmem ngpu=8 lattice=128x128x128x64 exp=SYM_1G label=shmem per_traj_s=0.7580 rc=0
+TUNE_TIMER:  backend=shmem ngpu=8 exp=SYM_1G timer=Updates      total_s=12.5679
+TUNE_TIMER:  backend=shmem ngpu=8 exp=SYM_1G timer=Staplesum    total_s=1.28618
+TUNE_TIMER:  backend=shmem ngpu=8 exp=SYM_1G timer=MPI_wait_rcv total_s=n/a
+TUNE_TIMER:  backend=shmem ngpu=8 exp=SYM_1G timer=MPI_post_rcv total_s=n/a
+TUNE_RESULT: backend=shmem ngpu=8 lattice=128x128x128x64 exp=SYM_4G label=shmem per_traj_s=0.7573 rc=0
+TUNE_TIMER:  backend=shmem ngpu=8 exp=SYM_4G timer=Updates      total_s=12.5903
+TUNE_TIMER:  backend=shmem ngpu=8 exp=SYM_4G timer=Staplesum    total_s=1.29112
+TUNE_TIMER:  backend=shmem ngpu=8 exp=SYM_4G timer=MPI_wait_rcv total_s=n/a
+TUNE_TIMER:  backend=shmem ngpu=8 exp=SYM_4G timer=MPI_post_rcv total_s=n/a
+TUNE_RESULT: backend=shmem ngpu=8 lattice=128x128x128x64 exp=UCX_TLS_rc label=shmem per_traj_s=0.7588 rc=0
+TUNE_TIMER:  backend=shmem ngpu=8 exp=UCX_TLS_rc timer=Updates      total_s=12.6165
+TUNE_TIMER:  backend=shmem ngpu=8 exp=UCX_TLS_rc timer=Staplesum    total_s=1.28365
+TUNE_TIMER:  backend=shmem ngpu=8 exp=UCX_TLS_rc timer=MPI_wait_rcv total_s=n/a
+TUNE_TIMER:  backend=shmem ngpu=8 exp=UCX_TLS_rc timer=MPI_post_rcv total_s=n/a
+TUNE_RESULT: backend=shmem ngpu=8 lattice=128x128x128x64 exp=UCX_GDRDMA label=shmem per_traj_s=0.7574 rc=0
+TUNE_TIMER:  backend=shmem ngpu=8 exp=UCX_GDRDMA timer=Updates      total_s=12.5991
+TUNE_TIMER:  backend=shmem ngpu=8 exp=UCX_GDRDMA timer=Staplesum    total_s=1.28593
+TUNE_TIMER:  backend=shmem ngpu=8 exp=UCX_GDRDMA timer=MPI_wait_rcv total_s=n/a
+TUNE_TIMER:  backend=shmem ngpu=8 exp=UCX_GDRDMA timer=MPI_post_rcv total_s=n/a
+TUNE_RESULT: backend=shmem ngpu=8 lattice=128x128x128x64 exp=UCX_NET_DEV label=shmem per_traj_s=0.7573 rc=0
+TUNE_TIMER:  backend=shmem ngpu=8 exp=UCX_NET_DEV timer=Updates      total_s=12.6021
+TUNE_TIMER:  backend=shmem ngpu=8 exp=UCX_NET_DEV timer=Staplesum    total_s=1.28546
+TUNE_TIMER:  backend=shmem ngpu=8 exp=UCX_NET_DEV timer=MPI_wait_rcv total_s=n/a
+TUNE_TIMER:  backend=shmem ngpu=8 exp=UCX_NET_DEV timer=MPI_post_rcv total_s=n/a
+TUNE_RESULT: backend=shmem ngpu=8 lattice=128x128x128x64 exp=CCRCB_SET label=shmem per_traj_s=0.7579 rc=0
+TUNE_TIMER:  backend=shmem ngpu=8 exp=CCRCB_SET timer=Updates      total_s=12.5907
+TUNE_TIMER:  backend=shmem ngpu=8 exp=CCRCB_SET timer=Staplesum    total_s=1.28554
+TUNE_TIMER:  backend=shmem ngpu=8 exp=CCRCB_SET timer=MPI_wait_rcv total_s=n/a
+TUNE_TIMER:  backend=shmem ngpu=8 exp=CCRCB_SET timer=MPI_post_rcv total_s=n/a

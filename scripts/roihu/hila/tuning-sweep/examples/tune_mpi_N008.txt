@@ -1,0 +1,59 @@
+# Roihu gputest, 8x GH200, job 106236, 2026-06-21
+# MPI (vanilla binary) OFAT sweep, 20 trajectories, 128x128x128x64, beta=8
+# Conclusion: defaults are optimal. UCX_TLS_rc* crash (rc=124/143); UCX_RNDV_inf is +262% slower.
+TUNE_META: backend=mpi ngpu=8 lattice=128x128x128x64 traj=20 exp_count=11
+TUNE_RESULT: backend=mpi ngpu=8 lattice=128x128x128x64 exp=baseline label=vanilla per_traj_s=0.8027 rc=0
+TUNE_TIMER:  backend=mpi ngpu=8 exp=baseline timer=Updates      total_s=13.5094
+TUNE_TIMER:  backend=mpi ngpu=8 exp=baseline timer=Staplesum    total_s=13.0644
+TUNE_TIMER:  backend=mpi ngpu=8 exp=baseline timer=MPI_wait_rcv total_s=2.39882
+TUNE_TIMER:  backend=mpi ngpu=8 exp=baseline timer=MPI_post_rcv total_s=0.00098
+TUNE_RESULT: backend=mpi ngpu=8 lattice=128x128x128x64 exp=UCX_TLS_rc label=vanilla per_traj_s=n/a rc=124
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_TLS_rc timer=Updates      total_s=n/a
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_TLS_rc timer=Staplesum    total_s=n/a
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_TLS_rc timer=MPI_wait_rcv total_s=n/a
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_TLS_rc timer=MPI_post_rcv total_s=n/a
+TUNE_RESULT: backend=mpi ngpu=8 lattice=128x128x128x64 exp=UCX_TLS_rc_cuipc label=vanilla per_traj_s=n/a rc=143
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_TLS_rc_cuipc timer=Updates      total_s=n/a
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_TLS_rc_cuipc timer=Staplesum    total_s=n/a
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_TLS_rc_cuipc timer=MPI_wait_rcv total_s=n/a
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_TLS_rc_cuipc timer=MPI_post_rcv total_s=n/a
+TUNE_RESULT: backend=mpi ngpu=8 lattice=128x128x128x64 exp=UCX_NET_DEV label=vanilla per_traj_s=0.8981 rc=0
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_NET_DEV timer=Updates      total_s=15.228
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_NET_DEV timer=Staplesum    total_s=14.7849
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_NET_DEV timer=MPI_wait_rcv total_s=4.14805
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_NET_DEV timer=MPI_post_rcv total_s=0.00093
+TUNE_RESULT: backend=mpi ngpu=8 lattice=128x128x128x64 exp=UCX_RNDV_0 label=vanilla per_traj_s=0.8031 rc=0
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_RNDV_0 timer=Updates      total_s=13.5162
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_RNDV_0 timer=Staplesum    total_s=13.0665
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_RNDV_0 timer=MPI_wait_rcv total_s=2.3824
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_RNDV_0 timer=MPI_post_rcv total_s=0.00095
+TUNE_RESULT: backend=mpi ngpu=8 lattice=128x128x128x64 exp=UCX_RNDV_inf label=vanilla per_traj_s=2.9050 rc=0
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_RNDV_inf timer=Updates      total_s=57.8963
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_RNDV_inf timer=Staplesum    total_s=57.4585
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_RNDV_inf timer=MPI_wait_rcv total_s=35.3315
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_RNDV_inf timer=MPI_post_rcv total_s=0.18465
+TUNE_RESULT: backend=mpi ngpu=8 lattice=128x128x128x64 exp=UCX_RNDV_4k label=vanilla per_traj_s=0.8027 rc=0
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_RNDV_4k timer=Updates      total_s=13.5049
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_RNDV_4k timer=Staplesum    total_s=13.0598
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_RNDV_4k timer=MPI_wait_rcv total_s=2.32518
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_RNDV_4k timer=MPI_post_rcv total_s=0.00103
+TUNE_RESULT: backend=mpi ngpu=8 lattice=128x128x128x64 exp=UCX_GDRDMA label=vanilla per_traj_s=0.8038 rc=0
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_GDRDMA timer=Updates      total_s=13.5204
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_GDRDMA timer=Staplesum    total_s=13.0735
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_GDRDMA timer=MPI_wait_rcv total_s=2.30094
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_GDRDMA timer=MPI_post_rcv total_s=0.00098
+TUNE_RESULT: backend=mpi ngpu=8 lattice=128x128x128x64 exp=UCX_EAGER2 label=vanilla per_traj_s=0.8033 rc=0
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_EAGER2 timer=Updates      total_s=13.5151
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_EAGER2 timer=Staplesum    total_s=13.0717
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_EAGER2 timer=MPI_wait_rcv total_s=2.39911
+TUNE_TIMER:  backend=mpi ngpu=8 exp=UCX_EAGER2 timer=MPI_post_rcv total_s=0.00098
+TUNE_RESULT: backend=mpi ngpu=8 lattice=128x128x128x64 exp=CUDA_MAXCONN label=vanilla per_traj_s=0.8055 rc=0
+TUNE_TIMER:  backend=mpi ngpu=8 exp=CUDA_MAXCONN timer=Updates      total_s=13.5565
+TUNE_TIMER:  backend=mpi ngpu=8 exp=CUDA_MAXCONN timer=Staplesum    total_s=13.1122
+TUNE_TIMER:  backend=mpi ngpu=8 exp=CUDA_MAXCONN timer=MPI_wait_rcv total_s=2.38129
+TUNE_TIMER:  backend=mpi ngpu=8 exp=CUDA_MAXCONN timer=MPI_post_rcv total_s=0.00096
+TUNE_RESULT: backend=mpi ngpu=8 lattice=128x128x128x64 exp=HCOLL label=vanilla per_traj_s=0.8039 rc=0
+TUNE_TIMER:  backend=mpi ngpu=8 exp=HCOLL timer=Updates      total_s=13.5242
+TUNE_TIMER:  backend=mpi ngpu=8 exp=HCOLL timer=Staplesum    total_s=13.0785
+TUNE_TIMER:  backend=mpi ngpu=8 exp=HCOLL timer=MPI_wait_rcv total_s=2.32845
+TUNE_TIMER:  backend=mpi ngpu=8 exp=HCOLL timer=MPI_post_rcv total_s=0.00092

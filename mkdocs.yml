@@ -1,6 +1,8 @@
 site_name: HPC Scripts
 site_description: Centralized catalog of HPC test, profiling, and benchmarking scripts
-site_url: https://your-username.github.io/hpc-scripts/  # update when repo is pushed
+site_url: https://haaaaron.github.io/hpc-scripts/
+repo_url: https://github.com/haaaaron/hpc-scripts
+repo_name: haaaaron/hpc-scripts
 
 theme:
   name: material

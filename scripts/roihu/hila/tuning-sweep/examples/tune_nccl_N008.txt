@@ -1,0 +1,74 @@
+# Roihu gputest, 8x GH200, job 106237, 2026-06-21
+# NCCL (ccl binary) OFAT sweep, 20 trajectories, 128x128x128x64, beta=8
+# Conclusion: completely flat — all 14 experiments within ±0.3% of baseline. No tuning needed.
+TUNE_META: backend=nccl ngpu=8 lattice=128x128x128x64 traj=20 exp_count=14
+TUNE_RESULT: backend=nccl ngpu=8 lattice=128x128x128x64 exp=baseline label=ccl per_traj_s=0.8228 rc=0
+TUNE_TIMER:  backend=nccl ngpu=8 exp=baseline timer=Updates      total_s=13.8779
+TUNE_TIMER:  backend=nccl ngpu=8 exp=baseline timer=Staplesum    total_s=0.11541
+TUNE_TIMER:  backend=nccl ngpu=8 exp=baseline timer=MPI_wait_rcv total_s=n/a
+TUNE_TIMER:  backend=nccl ngpu=8 exp=baseline timer=MPI_post_rcv total_s=n/a
+TUNE_RESULT: backend=nccl ngpu=8 lattice=128x128x128x64 exp=ALGO_Ring label=ccl per_traj_s=0.8253 rc=0
+TUNE_TIMER:  backend=nccl ngpu=8 exp=ALGO_Ring timer=Updates      total_s=13.8954
+TUNE_TIMER:  backend=nccl ngpu=8 exp=ALGO_Ring timer=Staplesum    total_s=0.10588
+TUNE_TIMER:  backend=nccl ngpu=8 exp=ALGO_Ring timer=MPI_wait_rcv total_s=n/a
+TUNE_TIMER:  backend=nccl ngpu=8 exp=ALGO_Ring timer=MPI_post_rcv total_s=n/a
+TUNE_RESULT: backend=nccl ngpu=8 lattice=128x128x128x64 exp=ALGO_Tree label=ccl per_traj_s=0.8254 rc=0
+TUNE_TIMER:  backend=nccl ngpu=8 exp=ALGO_Tree timer=Updates      total_s=13.9015
+TUNE_TIMER:  backend=nccl ngpu=8 exp=ALGO_Tree timer=Staplesum    total_s=0.10532
+TUNE_TIMER:  backend=nccl ngpu=8 exp=ALGO_Tree timer=MPI_wait_rcv total_s=n/a
+TUNE_TIMER:  backend=nccl ngpu=8 exp=ALGO_Tree timer=MPI_post_rcv total_s=n/a
+TUNE_RESULT: backend=nccl ngpu=8 lattice=128x128x128x64 exp=PROTO_LL label=ccl per_traj_s=0.8237 rc=0
+TUNE_TIMER:  backend=nccl ngpu=8 exp=PROTO_LL timer=Updates      total_s=13.8879
+TUNE_TIMER:  backend=nccl ngpu=8 exp=PROTO_LL timer=Staplesum    total_s=0.10633
+TUNE_TIMER:  backend=nccl ngpu=8 exp=PROTO_LL timer=MPI_wait_rcv total_s=n/a
+TUNE_TIMER:  backend=nccl ngpu=8 exp=PROTO_LL timer=MPI_post_rcv total_s=n/a
+TUNE_RESULT: backend=nccl ngpu=8 lattice=128x128x128x64 exp=PROTO_LL128 label=ccl per_traj_s=0.8239 rc=0
+TUNE_TIMER:  backend=nccl ngpu=8 exp=PROTO_LL128 timer=Updates      total_s=13.9027
+TUNE_TIMER:  backend=nccl ngpu=8 exp=PROTO_LL128 timer=Staplesum    total_s=0.10576
+TUNE_TIMER:  backend=nccl ngpu=8 exp=PROTO_LL128 timer=MPI_wait_rcv total_s=n/a
+TUNE_TIMER:  backend=nccl ngpu=8 exp=PROTO_LL128 timer=MPI_post_rcv total_s=n/a
+TUNE_RESULT: backend=nccl ngpu=8 lattice=128x128x128x64 exp=PROTO_Simple label=ccl per_traj_s=0.8249 rc=0
+TUNE_TIMER:  backend=nccl ngpu=8 exp=PROTO_Simple timer=Updates      total_s=13.9124
+TUNE_TIMER:  backend=nccl ngpu=8 exp=PROTO_Simple timer=Staplesum    total_s=0.11399
+TUNE_TIMER:  backend=nccl ngpu=8 exp=PROTO_Simple timer=MPI_wait_rcv total_s=n/a
+TUNE_TIMER:  backend=nccl ngpu=8 exp=PROTO_Simple timer=MPI_post_rcv total_s=n/a
+TUNE_RESULT: backend=nccl ngpu=8 lattice=128x128x128x64 exp=GDR_L3 label=ccl per_traj_s=0.8237 rc=0
+TUNE_TIMER:  backend=nccl ngpu=8 exp=GDR_L3 timer=Updates      total_s=13.914
+TUNE_TIMER:  backend=nccl ngpu=8 exp=GDR_L3 timer=Staplesum    total_s=0.10578
+TUNE_TIMER:  backend=nccl ngpu=8 exp=GDR_L3 timer=MPI_wait_rcv total_s=n/a
+TUNE_TIMER:  backend=nccl ngpu=8 exp=GDR_L3 timer=MPI_post_rcv total_s=n/a
+TUNE_RESULT: backend=nccl ngpu=8 lattice=128x128x128x64 exp=GDR_READ label=ccl per_traj_s=0.8245 rc=0
+TUNE_TIMER:  backend=nccl ngpu=8 exp=GDR_READ timer=Updates      total_s=13.8964
+TUNE_TIMER:  backend=nccl ngpu=8 exp=GDR_READ timer=Staplesum    total_s=0.10493
+TUNE_TIMER:  backend=nccl ngpu=8 exp=GDR_READ timer=MPI_wait_rcv total_s=n/a
+TUNE_TIMER:  backend=nccl ngpu=8 exp=GDR_READ timer=MPI_post_rcv total_s=n/a
+TUNE_RESULT: backend=nccl ngpu=8 lattice=128x128x128x64 exp=DMABUF label=ccl per_traj_s=0.8250 rc=0
+TUNE_TIMER:  backend=nccl ngpu=8 exp=DMABUF timer=Updates      total_s=13.9156
+TUNE_TIMER:  backend=nccl ngpu=8 exp=DMABUF timer=Staplesum    total_s=0.11114
+TUNE_TIMER:  backend=nccl ngpu=8 exp=DMABUF timer=MPI_wait_rcv total_s=n/a
+TUNE_TIMER:  backend=nccl ngpu=8 exp=DMABUF timer=MPI_post_rcv total_s=n/a
+TUNE_RESULT: backend=nccl ngpu=8 lattice=128x128x128x64 exp=CROSS_NIC label=ccl per_traj_s=0.8241 rc=0
+TUNE_TIMER:  backend=nccl ngpu=8 exp=CROSS_NIC timer=Updates      total_s=13.9186
+TUNE_TIMER:  backend=nccl ngpu=8 exp=CROSS_NIC timer=Staplesum    total_s=0.11982
+TUNE_TIMER:  backend=nccl ngpu=8 exp=CROSS_NIC timer=MPI_wait_rcv total_s=n/a
+TUNE_TIMER:  backend=nccl ngpu=8 exp=CROSS_NIC timer=MPI_post_rcv total_s=n/a
+TUNE_RESULT: backend=nccl ngpu=8 lattice=128x128x128x64 exp=CH4 label=ccl per_traj_s=0.8234 rc=0
+TUNE_TIMER:  backend=nccl ngpu=8 exp=CH4 timer=Updates      total_s=13.8857
+TUNE_TIMER:  backend=nccl ngpu=8 exp=CH4 timer=Staplesum    total_s=0.11053
+TUNE_TIMER:  backend=nccl ngpu=8 exp=CH4 timer=MPI_wait_rcv total_s=n/a
+TUNE_TIMER:  backend=nccl ngpu=8 exp=CH4 timer=MPI_post_rcv total_s=n/a
+TUNE_RESULT: backend=nccl ngpu=8 lattice=128x128x128x64 exp=CH8 label=ccl per_traj_s=0.8240 rc=0
+TUNE_TIMER:  backend=nccl ngpu=8 exp=CH8 timer=Updates      total_s=13.879
+TUNE_TIMER:  backend=nccl ngpu=8 exp=CH8 timer=Staplesum    total_s=0.10622
+TUNE_TIMER:  backend=nccl ngpu=8 exp=CH8 timer=MPI_wait_rcv total_s=n/a
+TUNE_TIMER:  backend=nccl ngpu=8 exp=CH8 timer=MPI_post_rcv total_s=n/a
+TUNE_RESULT: backend=nccl ngpu=8 lattice=128x128x128x64 exp=FLUSH_DIS label=ccl per_traj_s=0.8233 rc=0
+TUNE_TIMER:  backend=nccl ngpu=8 exp=FLUSH_DIS timer=Updates      total_s=13.9377
+TUNE_TIMER:  backend=nccl ngpu=8 exp=FLUSH_DIS timer=Staplesum    total_s=0.15084
+TUNE_TIMER:  backend=nccl ngpu=8 exp=FLUSH_DIS timer=MPI_wait_rcv total_s=n/a
+TUNE_TIMER:  backend=nccl ngpu=8 exp=FLUSH_DIS timer=MPI_post_rcv total_s=n/a
+TUNE_RESULT: backend=nccl ngpu=8 lattice=128x128x128x64 exp=CCRCB_SET label=ccl per_traj_s=0.8243 rc=0
+TUNE_TIMER:  backend=nccl ngpu=8 exp=CCRCB_SET timer=Updates      total_s=13.8988
+TUNE_TIMER:  backend=nccl ngpu=8 exp=CCRCB_SET timer=Staplesum    total_s=0.10392
+TUNE_TIMER:  backend=nccl ngpu=8 exp=CCRCB_SET timer=MPI_wait_rcv total_s=n/a
+TUNE_TIMER:  backend=nccl ngpu=8 exp=CCRCB_SET timer=MPI_post_rcv total_s=n/a

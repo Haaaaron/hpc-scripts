@@ -1,0 +1,166 @@
+
+# Builds hila_healthcheck binaries for assertion-based testing across
+# communication backends (mirrors ../suN_gauge/Makefile.test):
+#   build_vanilla/hila_healthcheck_vanilla              -- plain MPI
+#   build_overlap/hila_healthcheck_overlap              -- + GPU_OVERLAP_COMM
+#   build_ccl/hila_healthcheck_ccl                      -- + GPU_CCL (NCCL/RCCL)
+#   build_ccl_overlap/hila_healthcheck_ccl_overlap      -- + GPU_CCL + GPU_OVERLAP_COMM
+#   build_shmem/hila_healthcheck_shmem                  -- + GPU_SHMEM (NVSHMEM)
+#   build_shmem_overlap/hila_healthcheck_shmem_overlap  -- + GPU_SHMEM + GPU_OVERLAP_COMM
+#
+# Usage (from hila_healthcheck directory):
+#   make -f Makefile.test ARCH=roihu-gpu                 # build vanilla + overlap
+#   make -f Makefile.test ARCH=roihu-gpu vanilla          # one variant
+#   make -f Makefile.test ARCH=roihu-gpu ccl ccl_overlap  # any subset
+#   make -f Makefile.test clean
+
+HILA_DIR := ../..
+NDIM     := 3
+
+ifndef ARCH
+  $(error ARCH is not set. Example: make -f Makefile.test ARCH=roihu-gpu)
+endif
+
+LIBRARIES_DIR := $(HILA_DIR)/libraries
+ARCH_DIR      := $(LIBRARIES_DIR)/target_arch
+
+# Pull in CC, LD, CXXFLAGS, CXXFLAGS_NOOPT, LDLIBS, HILAPP_OPTS, HILA_OPTS
+include $(ARCH_DIR)/$(ARCH).mk
+
+HILAPP := $(HILA_DIR)/hilapp/bin/hilapp
+HILAPP_OPTS  += -check-init
+
+# Add include paths to HILA_OPTS (mirrors main.mk)
+HILA_OPTS += \
+  -I. -I./src \
+  -I$(LIBRARIES_DIR) \
+  -I$(LIBRARIES_DIR)/plumbing \
+  -I$(LIBRARIES_DIR)/datatypes \
+  -I$(LIBRARIES_DIR)/tools
+
+GIT_SHA := $(shell git rev-parse --short=8 HEAD 2>/dev/null)
+ifneq ($(GIT_SHA),)
+  HILA_OPTS += -DGIT_SHA_VALUE=$(GIT_SHA)
+endif
+
+# Library source stems (files in libraries/plumbing/ or backend_gpu/)
+PLUMBING_STEMS := \
+  initialize input cmdline random lattice map_node_layout memalloc timing \
+  test_gathers com_mpi memory_pool fft setup_layout_generic
+
+HILA_HEADERS := $(wildcard \
+  $(HILA_DIR)/libraries/*/*.h \
+  $(HILA_DIR)/libraries/*/*/*.h \
+  src/*.h)
+
+# Per-variant -D flags and extra include/link flags.
+VARIANTS := vanilla overlap ccl ccl_overlap shmem shmem_overlap
+
+APP_OPTS_vanilla       := -DNDIM=$(NDIM) -DSPECIAL_BOUNDARY_CONDITIONS
+APP_OPTS_overlap       := -DNDIM=$(NDIM) -DSPECIAL_BOUNDARY_CONDITIONS -DGPU_OVERLAP_COMM=1
+APP_OPTS_ccl            := -DNDIM=$(NDIM) -DSPECIAL_BOUNDARY_CONDITIONS -DGPU_CCL=1
+APP_OPTS_ccl_overlap    := -DNDIM=$(NDIM) -DSPECIAL_BOUNDARY_CONDITIONS -DGPU_CCL=1 -DGPU_OVERLAP_COMM=1
+APP_OPTS_shmem          := -DNDIM=$(NDIM) -DSPECIAL_BOUNDARY_CONDITIONS -DGPU_SHMEM=1
+APP_OPTS_shmem_overlap  := -DNDIM=$(NDIM) -DSPECIAL_BOUNDARY_CONDITIONS -DGPU_SHMEM=1 -DGPU_OVERLAP_COMM=1
+
+EXTRA_LDLIBS_ccl           := -lnccl
+EXTRA_LDLIBS_ccl_overlap   := -lnccl
+
+# NVSHMEM has no standalone Roihu module -- it only ships bundled inside the
+# nvhpc module, which would swap out the gcc/openmpi the rest of the project
+# uses. Point straight at nvhpc's bundled copy instead of loading that
+# module (matches ../suN_gauge/Makefile.test's NVSHMEM_DIR).
+NVSHMEM_DIR := /appl/soft/manual/general/aarch64/nvhpc/Linux_aarch64/26.3/comm_libs/13.1/nvshmem
+EXTRA_CXXFLAGS_shmem         := -I$(NVSHMEM_DIR)/include
+EXTRA_CXXFLAGS_shmem_overlap := -I$(NVSHMEM_DIR)/include
+EXTRA_LDLIBS_shmem         := -L$(NVSHMEM_DIR)/lib -lnvshmem_host -lnvshmem_device
+EXTRA_LDLIBS_shmem_overlap := -L$(NVSHMEM_DIR)/lib -lnvshmem_host -lnvshmem_device
+
+# libnvshmem_device.a is built against nvhpc's own bundled CUDA 13.1, not the
+# project's separate cuda/13.1.1 module -- mixing them hits an nvlink
+# device-code ABI mismatch (confirmed 2026-06-20 in ../suN_gauge: "ABI
+# version '8' is incompatible with target ABI version '7'"). So
+# shmem/shmem_overlap compile and link with nvhpc's bundled nvcc end-to-end,
+# and its bundled HPCX MPI (so libmpi.so is ABI-matched to the same
+# nvcc/nvlink); every other variant keeps using the project's normal
+# nvcc/openmpi via the plain CC/LD/LDLIBS from roihu-gpu.mk.
+NVHPC_ROOT    := /appl/soft/manual/general/aarch64/nvhpc/Linux_aarch64/26.3
+NVHPC_NVCC    := $(NVHPC_ROOT)/cuda/13.1/bin/nvcc
+NVHPC_MPI_DIR := $(NVHPC_ROOT)/comm_libs/13.1/hpcx/hpcx-2.25.1/ompi
+
+CC_vanilla     := $(CC)
+CC_overlap     := $(CC)
+CC_ccl         := $(CC)
+CC_ccl_overlap := $(CC)
+CC_shmem         := $(NVHPC_NVCC)
+CC_shmem_overlap := $(NVHPC_NVCC)
+
+LD_vanilla     := $(LD)
+LD_overlap     := $(LD)
+LD_ccl         := $(LD)
+LD_ccl_overlap := $(LD)
+LD_shmem         := $(subst nvcc,$(NVHPC_NVCC),$(LD))
+LD_shmem_overlap := $(subst nvcc,$(NVHPC_NVCC),$(LD))
+
+LDLIBS_vanilla     := $(LDLIBS)
+LDLIBS_overlap     := $(LDLIBS)
+LDLIBS_ccl         := $(LDLIBS)
+LDLIBS_ccl_overlap := $(LDLIBS)
+LDLIBS_shmem         := -lcufft -lm -L$(NVHPC_MPI_DIR)/lib -lmpi
+LDLIBS_shmem_overlap := -lcufft -lm -L$(NVHPC_MPI_DIR)/lib -lmpi
+
+EXTRA_CXXFLAGS_shmem         += -I$(NVHPC_MPI_DIR)/include
+EXTRA_CXXFLAGS_shmem_overlap += -I$(NVHPC_MPI_DIR)/include
+
+.PRECIOUS: $(foreach v,$(VARIANTS),build_$(v)/%.cpt build_$(v)/%.o)
+
+.PHONY: all clean $(VARIANTS)
+
+all: vanilla overlap
+
+# One copy of the build rules, instantiated per variant via $(eval $(call ...)).
+define BUILD_VARIANT
+BD_$(1) := build_$(1)
+
+HILA_OBJS_$(1) := \
+  $$(addprefix $$(BD_$(1))/, $$(addsuffix .o, $$(PLUMBING_STEMS))) \
+  $$(BD_$(1))/hila_gpu.o \
+  $$(BD_$(1))/extended.o
+
+$(1): $$(BD_$(1))/hila_healthcheck_$(1)
+
+$$(BD_$(1))/hila_healthcheck_$(1): $$(BD_$(1))/hila_healthcheck.o $$(HILA_OBJS_$(1))
+	$$(LD_$(1)) -o $$@ $$^ $$(LDFLAGS) $$(LDLIBS_$(1)) $$(EXTRA_LDLIBS_$(1))
+
+$$(BD_$(1))/hila_healthcheck.cpt: src/hila_healthcheck.cpp $$(HILA_HEADERS)
+	@mkdir -p $$(BD_$(1))
+	$$(HILAPP) $$(HILAPP_OPTS) $$(APP_OPTS_$(1)) $$(HILA_OPTS) $$(EXTRA_CXXFLAGS_$(1)) $$< -o $$@
+
+$$(BD_$(1))/hila_healthcheck.o: $$(BD_$(1))/hila_healthcheck.cpt
+	$$(CC_$(1)) $$(APP_OPTS_$(1)) $$(HILA_OPTS) $$(CXXFLAGS) $$(EXTRA_CXXFLAGS_$(1)) $$< -c -o $$@
+
+$$(BD_$(1))/%.cpt: $$(LIBRARIES_DIR)/plumbing/%.cpp $$(HILA_HEADERS)
+	@mkdir -p $$(BD_$(1))
+	$$(HILAPP) $$(HILAPP_OPTS) $$(APP_OPTS_$(1)) $$(HILA_OPTS) $$(EXTRA_CXXFLAGS_$(1)) $$< -o $$@
+
+$$(BD_$(1))/hila_gpu.cpt: $$(LIBRARIES_DIR)/plumbing/backend_gpu/hila_gpu.cpp $$(HILA_HEADERS)
+	@mkdir -p $$(BD_$(1))
+	$$(HILAPP) $$(HILAPP_OPTS) $$(APP_OPTS_$(1)) $$(HILA_OPTS) $$(EXTRA_CXXFLAGS_$(1)) $$< -o $$@
+
+$$(BD_$(1))/extended.cpt: $$(LIBRARIES_DIR)/datatypes/extended.cpp $$(HILA_HEADERS)
+	@mkdir -p $$(BD_$(1))
+	$$(HILAPP) $$(HILAPP_OPTS) $$(APP_OPTS_$(1)) $$(HILA_OPTS) $$(EXTRA_CXXFLAGS_$(1)) $$< -o $$@
+
+$$(BD_$(1))/extended.o: $$(BD_$(1))/extended.cpt
+	$$(CC_$(1)) $$(APP_OPTS_$(1)) $$(HILA_OPTS) $$(CXXFLAGS_NOOPT) $$(EXTRA_CXXFLAGS_$(1)) $$< -c -o $$@
+
+$$(BD_$(1))/%.o: $$(BD_$(1))/%.cpt
+	$$(CC_$(1)) $$(APP_OPTS_$(1)) $$(HILA_OPTS) $$(CXXFLAGS) $$(EXTRA_CXXFLAGS_$(1)) $$< -c -o $$@
+endef
+
+$(foreach v,$(VARIANTS),$(eval $(call BUILD_VARIANT,$(v))))
+
+# ── CLEAN ─────────────────────────────────────────────────────────────────────
+
+clean:
+	-rm -rf $(foreach v,$(VARIANTS),build_$(v))

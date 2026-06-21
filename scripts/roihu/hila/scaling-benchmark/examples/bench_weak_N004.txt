@@ -1,0 +1,45 @@
+# Roihu gputest, 4x GH200, job 106234, 2026-06-21
+# Weak scaling: 64x64x32x32 lattice (~1M sites/GPU), 50 trajectories, beta=8
+BENCH_META: type=weak ngpu=4 lattice=64x64x32x32 traj=50 beta=8
+BENCH_RESULT: type=weak ngpu=4 lattice=64x64x32x32 label=vanilla updates_s=2.13162 per_traj_s=0.0474 rc=0
+BENCH_TIMER:  type=weak ngpu=4 label=vanilla timer=Updates      total_s=2.13162
+BENCH_TIMER:  type=weak ngpu=4 label=vanilla timer=Heatbath     total_s=0.00077
+BENCH_TIMER:  type=weak ngpu=4 label=vanilla timer=Staplesum    total_s=2.0525
+BENCH_TIMER:  type=weak ngpu=4 label=vanilla timer=MPI_post_rcv total_s=0.0009
+BENCH_TIMER:  type=weak ngpu=4 label=vanilla timer=MPI_wait_rcv total_s=0.44081
+BENCH_TIMER:  type=weak ngpu=4 label=vanilla timer=MPI_send     total_s=n/a
+BENCH_RESULT: type=weak ngpu=4 lattice=64x64x32x32 label=overlap updates_s=2.42831 per_traj_s=0.0537 rc=0
+BENCH_TIMER:  type=weak ngpu=4 label=overlap timer=Updates      total_s=2.42831
+BENCH_TIMER:  type=weak ngpu=4 label=overlap timer=Heatbath     total_s=0.32608
+BENCH_TIMER:  type=weak ngpu=4 label=overlap timer=Staplesum    total_s=1.93842
+BENCH_TIMER:  type=weak ngpu=4 label=overlap timer=MPI_post_rcv total_s=0.0012
+BENCH_TIMER:  type=weak ngpu=4 label=overlap timer=MPI_wait_rcv total_s=0.45979
+BENCH_TIMER:  type=weak ngpu=4 label=overlap timer=MPI_send     total_s=n/a
+BENCH_RESULT: type=weak ngpu=4 lattice=64x64x32x32 label=ccl updates_s=2.16329 per_traj_s=0.0486 rc=0
+BENCH_TIMER:  type=weak ngpu=4 label=ccl timer=Updates      total_s=2.16329
+BENCH_TIMER:  type=weak ngpu=4 label=ccl timer=Heatbath     total_s=0.00231
+BENCH_TIMER:  type=weak ngpu=4 label=ccl timer=Staplesum    total_s=0.1144
+BENCH_TIMER:  type=weak ngpu=4 label=ccl timer=MPI_post_rcv total_s=n/a
+BENCH_TIMER:  type=weak ngpu=4 label=ccl timer=MPI_wait_rcv total_s=n/a
+BENCH_TIMER:  type=weak ngpu=4 label=ccl timer=MPI_send     total_s=n/a
+BENCH_RESULT: type=weak ngpu=4 lattice=64x64x32x32 label=ccl_overlap updates_s=2.34889 per_traj_s=0.0522 rc=0
+BENCH_TIMER:  type=weak ngpu=4 label=ccl_overlap timer=Updates      total_s=2.34889
+BENCH_TIMER:  type=weak ngpu=4 label=ccl_overlap timer=Heatbath     total_s=0.00286
+BENCH_TIMER:  type=weak ngpu=4 label=ccl_overlap timer=Staplesum    total_s=0.12909
+BENCH_TIMER:  type=weak ngpu=4 label=ccl_overlap timer=MPI_post_rcv total_s=n/a
+BENCH_TIMER:  type=weak ngpu=4 label=ccl_overlap timer=MPI_wait_rcv total_s=n/a
+BENCH_TIMER:  type=weak ngpu=4 label=ccl_overlap timer=MPI_send     total_s=n/a
+BENCH_RESULT: type=weak ngpu=4 lattice=64x64x32x32 label=shmem updates_s=2.03734 per_traj_s=0.0463 rc=0
+BENCH_TIMER:  type=weak ngpu=4 label=shmem timer=Updates      total_s=2.03734
+BENCH_TIMER:  type=weak ngpu=4 label=shmem timer=Heatbath     total_s=0.00131
+BENCH_TIMER:  type=weak ngpu=4 label=shmem timer=Staplesum    total_s=0.11192
+BENCH_TIMER:  type=weak ngpu=4 label=shmem timer=MPI_post_rcv total_s=n/a
+BENCH_TIMER:  type=weak ngpu=4 label=shmem timer=MPI_wait_rcv total_s=n/a
+BENCH_TIMER:  type=weak ngpu=4 label=shmem timer=MPI_send     total_s=n/a
+BENCH_RESULT: type=weak ngpu=4 lattice=64x64x32x32 label=shmem_overlap updates_s=2.40664 per_traj_s=0.0536 rc=0
+BENCH_TIMER:  type=weak ngpu=4 label=shmem_overlap timer=Updates      total_s=2.40664
+BENCH_TIMER:  type=weak ngpu=4 label=shmem_overlap timer=Heatbath     total_s=0.00296
+BENCH_TIMER:  type=weak ngpu=4 label=shmem_overlap timer=Staplesum    total_s=0.15385
+BENCH_TIMER:  type=weak ngpu=4 label=shmem_overlap timer=MPI_post_rcv total_s=n/a
+BENCH_TIMER:  type=weak ngpu=4 label=shmem_overlap timer=MPI_wait_rcv total_s=n/a
+BENCH_TIMER:  type=weak ngpu=4 label=shmem_overlap timer=MPI_send     total_s=n/a
