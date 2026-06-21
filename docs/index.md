@@ -15,4 +15,4 @@ All scripts can be **copy-pasted** directly from their respective pages.
 
 ## Why this exists
 
-Scripts for testing, profiling, and benchmarking on remote HPC machines kept getting scattered across project repos and eventually deleted. This repo serves as a single, organized place to keep them, alongside crucial optimization knowledge for maximizing performance on these specific clusters.
+Scripts for testing, profiling, and benchmarking on remote HPC machines kept getting scattered across project repos and eventually deleted. This repo is the single place to keep them and document HPC optimization tricks.
