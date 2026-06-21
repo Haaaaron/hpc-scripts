@@ -16,6 +16,11 @@ All scripts available for the Roihu cluster, categorised by project.
     !!! bug "nsys is broken on Roihu (as of 2026-06)"
         See `nsys-repro.sh` below. Root cause still unknown — tracked in `notes.md`.
 
+??? note "Project: CCRCB"
+    | Script | Description | View |
+    | :--- | :--- | :--- |
+    | `batch-roihu.sh` | Full suite benchmark runner (timing, NCU, NSYS) | [View](#batch-roihush) |
+
 ---
 
 ## Script Details
@@ -80,4 +85,16 @@ All scripts available for the Roihu cluster, categorised by project.
     ```
     ```bash title="scripts/hila/manage-sim.sh" linenums="1"
     --8<-- "scripts/hila/manage-sim.sh"
+    ```
+
+#### `batch-roihu.sh` { #batch-roihush }
+??? note "View `batch-roihu.sh` (CCRCB)"
+    Runs the CCRCB performance benchmarking suite. Supports 3 modes (`1`: plain timing, `2`: NCU profiling, `3`: NSYS profiling).
+    ```bash title="Usage"
+    sbatch batch-roihu.sh 1  # Run timing benchmarks
+    sbatch batch-roihu.sh 2  # Run NCU profiler
+    sbatch batch-roihu.sh 3  # Run NSYS profiler and export SQL/CSV
+    ```
+    ```bash title="scripts/roihu/ccrcb/batch-roihu.sh" linenums="1"
+    --8<-- "scripts/roihu/ccrcb/batch-roihu.sh"
     ```
