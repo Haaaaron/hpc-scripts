@@ -30,43 +30,7 @@ _(fill in exact module names)_
 - **`nsys` does not work** as of 2026-06 — reproducer in `roihu/hila/nsys-repro.sh`.
   Root cause unknown; tracked in `notes.md`.
 
----
 
-## Thea
-
-| Field | Value |
-|---|---|
-| Login | _(fill in)_ |
-| GPUs | _(fill in)_ |
-| Interconnect | _(fill in)_ |
-| CUDA | _(fill in)_ |
-| MPI | _(fill in)_ |
-| Slurm partitions | _(fill in)_ |
-| Mutagen sync | No |
-
-### Known issues / quirks
-
-_(none yet)_
-
----
-
-## Mahti (CSC, A100 cluster)
-
-| Field | Value |
-|---|---|
-| Login | `mahti.csc.fi` |
-| GPUs | 4× NVIDIA A100 (40 GB) per node |
-| Interconnect | InfiniBand HDR |
-| CUDA | _(fill in)_ |
-| MPI | _(fill in)_ |
-| Slurm partitions | `gpumedium`, `gputest` |
-| Mutagen sync | No |
-
-### Known issues / quirks
-
-_(none yet)_
-
----
 
 ## LUMI (CSC/EuroHPC, AMD MI250X cluster)
 
