@@ -8,10 +8,8 @@ Machine-agnostic scripts with no `#SBATCH` headers. Can be used on any cluster.
 
 ---
 
-## Script Details
-
-#### `nsys-mpi-wrapper.sh` { #nsys-mpi-wrappersh }
 ??? note "View `nsys-mpi-wrapper.sh`"
+    <a id="nsys-mpi-wrappersh"></a>
     Runs `nsys profile` on selected MPI ranks only (default: rank 0). All other ranks execute the application directly. Use as an `srun` wrapper.
 
     **Environment variables:**

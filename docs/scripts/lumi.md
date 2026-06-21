@@ -14,8 +14,8 @@ All scripts available for the LUMI cluster (AMD MI250X, 8 GCDs/node), categorise
 
     ---
 
-    #### `batch-suN-twist-lumi.sh` { #batch-sun-twist-lumish }
     ??? note "View `batch-suN-twist-lumi.sh`"
+        <a id="batch-sun-twist-lumish"></a>
         Parameterised via positional args. Defaults to running on `/flash` (fast NVMe) and migrating to `/scratch` on completion.
         ```bash title="Usage"
         sbatch batch-suN-twist-lumi.sh 1.85 1 8,8,8,8 argument flash
@@ -24,8 +24,8 @@ All scripts available for the LUMI cluster (AMD MI250X, 8 GCDs/node), categorise
         --8<-- "scripts/lumi/hila/batch-suN-twist-lumi.sh"
         ```
 
-    #### `batch-suN-muca-lumi.sh` { #batch-sun-muca-lumish }
     ??? note "View `batch-suN-muca-lumi.sh`"
+        <a id="batch-sun-muca-lumish"></a>
         MUCA (multicanonical) variant. Uses a config file and generates a per-job `select_gpu` wrapper in `./tmp/`. Flash→scratch migration is included.
         ```bash title="Usage"
         sbatch batch-suN-muca-lumi.sh 1.85 8 10 10 20 6 flash
@@ -34,8 +34,8 @@ All scripts available for the LUMI cluster (AMD MI250X, 8 GCDs/node), categorise
         --8<-- "scripts/lumi/hila/batch-suN-muca-lumi.sh"
         ```
 
-    #### `manage-sim.sh` { #manage-simsh }
     ??? note "View `manage-sim.sh`"
+        <a id="manage-simsh"></a>
         Simulation directory orchestrator for suN_gauge_twist sweeps. Patches Slurm headers, `rsync`s templates, and calls `generate_muca_params.sh`.
         ```bash title="Usage"
         # Submit a sweep of beta values
