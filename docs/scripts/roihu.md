@@ -2,18 +2,19 @@
 
 All scripts available for the Roihu cluster, categorised by project.
 
-| Project | Script | Description | View |
-| :--- | :--- | :--- | :--- |
-| **HILA** | `batch-suN-roihu.sh` | suN_gauge production batch job | [View](#batch-sun-roihush) |
-| **HILA** | `batch-suN-test.sh` | Vanilla vs overlap correctness + timing | [View](#batch-sun-testsh) |
-| **HILA** | `batch-healthcheck.sh` | All-backend healthcheck (vanilla, ccl, shmem) | [View](#batch-healthchecksh) |
-| **HILA** | `debug-ccl.sh` | Minimal single-run job with `NCCL_DEBUG=INFO` | [View](#debug-cclsh) |
-| **HILA** | `debug-shmem.sh` | NVSHMEM full trace run with core dumps | [View](#debug-shmemsh) |
-| **HILA** | `nsys-repro.sh` | nsys isolation reproducer (profiling bug) | [View](#nsys-reprosh) |
-| **HILA** | `manage-sim.sh` | Simulation directory orchestrator for sweeps | [View](#manage-simsh) |
+??? note "Project: HILA"
+    | Script | Description | View |
+    | :--- | :--- | :--- |
+    | `batch-suN-roihu.sh` | suN_gauge production batch job | [View](#batch-sun-roihush) |
+    | `batch-suN-test.sh` | Vanilla vs overlap correctness + timing | [View](#batch-sun-testsh) |
+    | `batch-healthcheck.sh` | All-backend healthcheck (vanilla, ccl, shmem) | [View](#batch-healthchecksh) |
+    | `debug-ccl.sh` | Minimal single-run job with `NCCL_DEBUG=INFO` | [View](#debug-cclsh) |
+    | `debug-shmem.sh` | NVSHMEM full trace run with core dumps | [View](#debug-shmemsh) |
+    | `nsys-repro.sh` | nsys isolation reproducer (profiling bug) | [View](#nsys-reprosh) |
+    | `manage-sim.sh` | Simulation directory orchestrator for sweeps | [View](#manage-simsh) |
 
-!!! bug "nsys is broken on Roihu (as of 2026-06)"
-    See `nsys-repro.sh` below. Root cause still unknown — tracked in `notes.md`.
+    !!! bug "nsys is broken on Roihu (as of 2026-06)"
+        See `nsys-repro.sh` below. Root cause still unknown — tracked in `notes.md`.
 
 ---
 

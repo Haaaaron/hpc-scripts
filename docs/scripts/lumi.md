@@ -2,14 +2,15 @@
 
 All scripts available for the LUMI cluster (AMD MI250X, 8 GCDs/node), categorised by project.
 
-| Project | Script | Description | View |
-| :--- | :--- | :--- | :--- |
-| **HILA** | `batch-suN-twist-lumi.sh` | suN_gauge_twist production run | [View](#batch-sun-twist-lumish) |
-| **HILA** | `batch-suN-muca-lumi.sh` | suN_gauge_twist multicanonical run | [View](#batch-sun-muca-lumish) |
-| **HILA** | `manage-sim.sh` | Simulation directory orchestrator for sweeps | [View](#manage-simsh) |
+??? note "Project: HILA"
+    | Script | Description | View |
+    | :--- | :--- | :--- |
+    | `batch-suN-twist-lumi.sh` | suN_gauge_twist production run | [View](#batch-sun-twist-lumish) |
+    | `batch-suN-muca-lumi.sh` | suN_gauge_twist multicanonical run | [View](#batch-sun-muca-lumish) |
+    | `manage-sim.sh` | Simulation directory orchestrator for sweeps | [View](#manage-simsh) |
 
-!!! tip "GPU selection & GPU-aware MPI"
-    LUMI uses `ROCR_VISIBLE_DEVICES`. Both scripts generate a per-job `select_gpu` wrapper that sets this from `$SLURM_LOCALID`. Both scripts also set `MPICH_GPU_SUPPORT_ENABLED=1` and load `cray-mpich`.
+    !!! tip "GPU selection & GPU-aware MPI"
+        LUMI uses `ROCR_VISIBLE_DEVICES`. Both scripts generate a per-job `select_gpu` wrapper that sets this from `$SLURM_LOCALID`. Both scripts also set `MPICH_GPU_SUPPORT_ENABLED=1` and load `cray-mpich`.
 
 ---
 
