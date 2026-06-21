@@ -4,19 +4,7 @@ NVIDIA Quantum InfiniBand (HDR at 200 Gb/s, NDR at 400 Gb/s) is a low-latency, h
 
 ---
 
-## 1. Identifying the Bottleneck
-
-Before applying optimizations, determine what is limiting your application's scalability:
-
-| Bottleneck | Symptoms | Profiling Indicators |
-|---|---|---|
-| **Network-Bound** | Application waits on MPI collectives (`Allreduce`) or data transfers. | High `Wait` times in `nsys` timelines; low InfiniBand throughput compared to theoretical limits. |
-| **Memory-Bound** | Data cannot reach the HCA fast enough; processing stalls waiting for RAM/PCIe. | Low bandwidth in `nccl-tests` (intra-node NVLink/PCIe tests fail to hit >90% peak). |
-| **Compute-Bound** | CPUs are pegged at 100% just managing the network traffic instead of computing. | High OS/kernel time; application logic starves for CPU cycles during communication phases. |
-
----
-
-## 2. Network-Bound Tuning
+## 1. Network-Bound Tuning
 
 When the network fabric itself is saturated or struggling with latency, the goal is to push more concurrent data and avoid congestion.
 
@@ -45,7 +33,7 @@ export UCX_NET_DEVICES=mlx5_0:1,mlx5_1:1 # Explicitly bind to HCAs
 
 ---
 
-## 3. Memory-Bound Tuning
+## 2. Memory-Bound Tuning
 
 If your application is starving for data, the bottleneck usually lies in how memory moves across the PCIe bus or between NUMA sockets.
 
@@ -64,7 +52,7 @@ export NCCL_IB_PCI_RELAXED_ORDERING=1
 
 ---
 
-## 4. Compute-Bound Tuning
+## 3. Compute-Bound Tuning
 
 InfiniBand's primary architectural advantage is its ability to offload transport work. If your CPU is bogged down managing network stacks, you must aggressively enable kernel bypass.
 
@@ -82,7 +70,7 @@ export NCCL_GDR_COPY_FLUSH_DISABLE=1   # Optimization to reduce CPU polling over
 
 ---
 
-## 5. Switch-Level Offloading (SHARP)
+## 4. Switch-Level Offloading (SHARP)
 
 Scalable Hierarchical Aggregation and Reduction Protocol (SHARP) offloads collective operations (like `AllReduce`) directly to the InfiniBand switch silicon.
 
