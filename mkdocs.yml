@@ -63,14 +63,10 @@ nav:
   - Home: index.md
   - Machines: machines.md
   - Scripts:
+    - Common Helpers: scripts/common.md
     - Roihu Database: scripts/roihu.md
     - LUMI Database: scripts/lumi.md
-    - Common Helpers: scripts/common.md
   - Optimization:
-    - Roihu:
-      - Affinity & Binding: optimization/roihu/affinity.md
-    - LUMI:
-      - Affinity & Binding: optimization/lumi/affinity.md
     - Common:
       - Overview: optimization/common/index.md
       - Networks:
@@ -80,3 +76,7 @@ nav:
         - NCCL: optimization/common/libraries/nccl.md
         - NVSHMEM: optimization/common/libraries/nvshmem.md
         - MPI: optimization/common/libraries/mpi.md
+    - Roihu:
+      - Affinity & Binding: optimization/roihu/affinity.md
+    - LUMI:
+      - Affinity & Binding: optimization/lumi/affinity.md

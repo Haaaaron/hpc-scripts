@@ -58,10 +58,7 @@ flowchart TD
     VERBS --> IB
     CXI --> SLING
 
-    classDef default fill:#f4f4f4,stroke:#333,stroke-width:1px,color:#000;
-    classDef layer fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#000;
-    
-    class APP,MPI,NCCL,NVSHMEM,UCX,OFI,VERBS,CXI,IB,SLING default;
+
 ```
 
 ## Structure
